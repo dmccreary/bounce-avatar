@@ -17,7 +17,7 @@
  ],
  "description": "Bounce, a mascot by Dan McCreary, traced to vectors by hand. His mouth follows the sounds of the words: nine drawn shapes chosen by the host's phoneme times, 0.1 s ahead of the sound as in his clip; where a sentence has no phoneme times the mouth stays at rest (no loudness fallback). He blinks (a drawn closed-eye key) and bounces as in his clip (frames 54-95: crouch, take-off, feet dangling, flat for landing, arms lagging and settling; half the clip's height) with a landing sound, when he starts to speak and now and then when idle. Gestures: on a word of emphasis he points down twice (clip frame 111); on 'evidence' he raises a finger (clip frame 150); a nod with a little sideways slide on words of assent (clip frame 24); his brows move now and then and lift at the top of a jump; his eyes look around in quick jumps.",
  "credit": "Character and drawing: Dan McCreary, github.com/dmccreary/book-mascots, CC BY-NC-SA 4.0. Vector tracing and mouth keys: this avatar's maker; same licence.",
- "license": "CC-BY-NC-SA-4.0",
+ "license": "CC-BY-NC-SA-4.0 (artwork: shapes, voice sample, sounds) AND Apache-2.0 (code)",
  "sha256": {
   "frame.html": "1daeaba7c17960a8679d00aaee5aac6bc3a01cae5ffd24e1a0a6f9e254e3a240",
   "voice.wav": "d18844d012f7d4d3e584616f46d221dbb90ffecb60968250d530dc1c1197c502",

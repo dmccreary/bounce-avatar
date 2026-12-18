@@ -16,7 +16,8 @@ Nothing here is a video. One short reference clip was generated once and used on
 | `manifest.json` | Name, version, features, credit, licence, and a sha256 for every file. |
 | `voice.wav` | A 9 s sample of his voice, for voice cloning (e.g. Chatterbox Turbo). |
 | `assets/*.wav` | His sound effects: landings and the springy dots. |
-| `LICENSE` | Creative Commons Attribution-NonCommercial-ShareAlike 4.0. |
+| `LICENSE-ART` | CC BY-NC-SA 4.0, for the artwork. |
+| `LICENSE-CODE` | Apache-2.0, for the code. |
 
 ## Using him
 
@@ -26,6 +27,9 @@ To use him elsewhere, load `frame.html` in an iframe and post it the same messag
 
 ## Credit and licence
 
-Character and drawing: **Dan McCreary**, [github.com/dmccreary/book-mascots](https://github.com/dmccreary/book-mascots), CC BY-NC-SA 4.0.
+Two licences, for two kinds of content:
 
-This avatar is a derivative of that drawing and is shared under the same licence, **CC BY-NC-SA 4.0** (see `LICENSE`): you may use, change and share it for non-commercial purposes, with credit, and anything you make from it must carry the same licence.
+- **The artwork** (the character's drawing as traced into the vector shapes, the mouth shapes and poses, the voice sample and the sound effects) is a derivative of Dan McCreary's drawing ([github.com/dmccreary/book-mascots](https://github.com/dmccreary/book-mascots), CC BY-NC-SA 4.0) and is shared under the same licence, **CC BY-NC-SA 4.0** (`LICENSE-ART`): non-commercial use, with credit, and derivatives under the same licence.
+- **The code** (the player, timing, motion and protocol logic in `frame.html`) is **Apache-2.0** (`LICENSE-CODE`), free for any use including commercial. It is not covered by the artwork's non-commercial terms.
+
+Character and drawing: **Dan McCreary**.
