@@ -1,0 +1,123 @@
+{
+ "id": "bounce",
+ "name": "Bounce 0.18.2",
+ "version": "0.18.2",
+ "entry": "frame.html",
+ "sandbox": "allow-scripts",
+ "needs": [
+  "voice"
+ ],
+ "optional": [
+  "events"
+ ],
+ "size": 300,
+ "protocol": "b3plugin/0",
+ "features": [
+  "voice"
+ ],
+ "description": "Bounce, a mascot by Dan McCreary, traced to vectors by hand. His mouth follows the sounds of the words: nine drawn shapes chosen by the host's phoneme times, 0.1 s ahead of the sound as in his clip; where a sentence has no phoneme times the mouth stays at rest (no loudness fallback). He blinks (a drawn closed-eye key) and bounces as in his clip (frames 54-95: crouch, take-off, feet dangling, flat for landing, arms lagging and settling; half the clip's height) with a landing sound, when he starts to speak and now and then when idle. Gestures: on a word of emphasis he points down twice (clip frame 111); on 'evidence' he raises a finger (clip frame 150); a nod with a little sideways slide on words of assent (clip frame 24); his brows move now and then and lift at the top of a jump; his eyes look around in quick jumps.",
+ "credit": "Character and drawing: Dan McCreary, github.com/dmccreary/book-mascots, CC BY-NC-SA 4.0. Vector tracing and mouth keys: this avatar's maker; same licence.",
+ "license": "CC-BY-NC-SA-4.0",
+ "sha256": {
+  "frame.html": "1daeaba7c17960a8679d00aaee5aac6bc3a01cae5ffd24e1a0a6f9e254e3a240",
+  "voice.wav": "d18844d012f7d4d3e584616f46d221dbb90ffecb60968250d530dc1c1197c502",
+  "assets/dots-a.wav": "c2b24193ae66ca9875ba82f028e6d230ed4fc787dbac9226d9f4cbaea126fdc6",
+  "assets/dots-b.wav": "7592c227acf8e626306a3f541c5cb948b1bb24f0b91e7e783f3c6c7f0efbdd70",
+  "assets/dots-c.wav": "83209ff998a4ad752a208fb54af2ba110b25dd9f603416a86f1da7c634891d5d",
+  "assets/land.wav": "41c667c1202cd5eb113d9a22ba94eb453a885ec0681bf981152b10de1b771068",
+  "assets/land-a.wav": "881ab54e058d57f4040dd11468556d8a0072e21f8c872a517eba19606db54ea1",
+  "assets/land-b.wav": "45a46097af2e3e7b27795e2cb9748d9f8436634ce4348e7b7e8224c3da89b71a",
+  "assets/land-c.wav": "7e95db01594c4fe6ccb3fffbb5402bd21d475d541f69b5139967390a77fe87c2",
+  "assets/land-d.wav": "faad530781247f3e33cc82be24957dbbcf6620b1497b8c27266367bbb4fda6ba",
+  "assets/spring.wav": "735a29fc7db18690263150b490dc0f3975258a37234561da3f3e199a6ee1a0e1"
+ },
+ "sfx": [
+  {
+   "name": "dots-a",
+   "path": "assets/dots-a.wav",
+   "sha256": "c2b24193ae66ca9875ba82f028e6d230ed4fc787dbac9226d9f4cbaea126fdc6"
+  },
+  {
+   "name": "dots-b",
+   "path": "assets/dots-b.wav",
+   "sha256": "7592c227acf8e626306a3f541c5cb948b1bb24f0b91e7e783f3c6c7f0efbdd70"
+  },
+  {
+   "name": "dots-c",
+   "path": "assets/dots-c.wav",
+   "sha256": "83209ff998a4ad752a208fb54af2ba110b25dd9f603416a86f1da7c634891d5d"
+  },
+  {
+   "name": "land",
+   "path": "assets/land.wav",
+   "sha256": "41c667c1202cd5eb113d9a22ba94eb453a885ec0681bf981152b10de1b771068"
+  },
+  {
+   "name": "land-a",
+   "path": "assets/land-a.wav",
+   "sha256": "881ab54e058d57f4040dd11468556d8a0072e21f8c872a517eba19606db54ea1"
+  },
+  {
+   "name": "land-b",
+   "path": "assets/land-b.wav",
+   "sha256": "45a46097af2e3e7b27795e2cb9748d9f8436634ce4348e7b7e8224c3da89b71a"
+  },
+  {
+   "name": "land-c",
+   "path": "assets/land-c.wav",
+   "sha256": "7e95db01594c4fe6ccb3fffbb5402bd21d475d541f69b5139967390a77fe87c2"
+  },
+  {
+   "name": "land-d",
+   "path": "assets/land-d.wav",
+   "sha256": "faad530781247f3e33cc82be24957dbbcf6620b1497b8c27266367bbb4fda6ba"
+  },
+  {
+   "name": "spring",
+   "path": "assets/spring.wav",
+   "sha256": "735a29fc7db18690263150b490dc0f3975258a37234561da3f3e199a6ee1a0e1"
+  }
+ ],
+ "assets": {
+  "dots-a": {
+   "url": "assets/dots-a.wav",
+   "sha256": "c2b24193ae66ca9875ba82f028e6d230ed4fc787dbac9226d9f4cbaea126fdc6"
+  },
+  "dots-b": {
+   "url": "assets/dots-b.wav",
+   "sha256": "7592c227acf8e626306a3f541c5cb948b1bb24f0b91e7e783f3c6c7f0efbdd70"
+  },
+  "dots-c": {
+   "url": "assets/dots-c.wav",
+   "sha256": "83209ff998a4ad752a208fb54af2ba110b25dd9f603416a86f1da7c634891d5d"
+  },
+  "land": {
+   "url": "assets/land.wav",
+   "sha256": "41c667c1202cd5eb113d9a22ba94eb453a885ec0681bf981152b10de1b771068"
+  },
+  "land-a": {
+   "url": "assets/land-a.wav",
+   "sha256": "881ab54e058d57f4040dd11468556d8a0072e21f8c872a517eba19606db54ea1"
+  },
+  "land-b": {
+   "url": "assets/land-b.wav",
+   "sha256": "45a46097af2e3e7b27795e2cb9748d9f8436634ce4348e7b7e8224c3da89b71a"
+  },
+  "land-c": {
+   "url": "assets/land-c.wav",
+   "sha256": "7e95db01594c4fe6ccb3fffbb5402bd21d475d541f69b5139967390a77fe87c2"
+  },
+  "land-d": {
+   "url": "assets/land-d.wav",
+   "sha256": "faad530781247f3e33cc82be24957dbbcf6620b1497b8c27266367bbb4fda6ba"
+  },
+  "spring": {
+   "url": "assets/spring.wav",
+   "sha256": "735a29fc7db18690263150b490dc0f3975258a37234561da3f3e199a6ee1a0e1"
+  }
+ },
+ "voice": {
+  "file": "voice.wav"
+ },
+ "build": "bounce-avatar.dev a6785d3+ rest.svg, keys/keys.json"
+}
