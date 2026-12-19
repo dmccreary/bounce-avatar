@@ -106,7 +106,8 @@
     /* The avatar's own sounds (landing, springs). Never before the reader has
        pressed play, so an idle avatar on a page stays silent. */
     function playSfx(name, at) {
-      if (!started || muted || !/^[a-z0-9-]+$/i.test(name)) return;
+      // Only while the clip is actually playing: the frame keeps its idle life (landings, springs) while paused.
+      if (!started || muted || !audio || audio.paused || !/^[a-z0-9-]+$/i.test(name)) return;
       var c = ctx();
       var p = sfxCache[name] || (sfxCache[name] = fetch(opts.assets + name + ".wav")
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
@@ -114,11 +115,25 @@
       p.then(function (buf) {
         var src = c.createBufferSource();
         src.buffer = buf;
-        src.connect(c.destination);
+        src.connect(sfxOut(c)); // through the mute gain, so Mute also silences sounds already scheduled
         var wait = typeof at === "number" ? Math.max(0, (at - performance.now()) / 1000) : 0;
         src.start(c.currentTime + wait);
       }).catch(function () { delete sfxCache[name]; });
     }
+
+    var sfxGain = null;
+    function sfxOut(c) {
+      if (!sfxGain) { sfxGain = c.createGain(); sfxGain.gain.value = muted ? 0 : 1; sfxGain.connect(c.destination); }
+      return sfxGain;
+    }
+
+    /* A clip or its audio that cannot be loaded says so, instead of leaving an empty player. */
+    function fail(what) {
+      quietIfReady();
+      cap.textContent = "Sorry, this " + what + " could not be loaded.";
+      playBtn.disabled = true;
+    }
+    function quietIfReady() { if (clip) quiet(); }
 
     function load(src) {
       stop();
@@ -135,6 +150,8 @@
         audio.addEventListener("seeked", function () { if (!audio.paused) sendTimeline(); });
         audio.addEventListener("pause", quiet);
         audio.addEventListener("ended", function () { quiet(); playBtn.textContent = "Play again"; });
+        audio.addEventListener("error", function () { fail("clip's audio"); });
+        playBtn.disabled = false;
         analyser = gain = null;
         words = [];
         (c.segments || []).forEach(function (g) { (g.pieces || []).forEach(function (w) { words.push(w); }); });
@@ -148,8 +165,8 @@
           var s = document.createElement("span");
           s.textContent = w.text;
           if (at >= 0) { cap.appendChild(s); pos = at + w.text.length; }
-          return s; // a word not found in the text keeps a span, but off the page
-
+          if (at < 0) { cap.appendChild(document.createTextNode(" ")); cap.appendChild(s); } // not found in the text: still shown, so its highlight is visible
+          return s;
         });
         cap.appendChild(document.createTextNode(text.slice(pos)));
         if (!words.length) cap.textContent = c.text || "";
@@ -238,6 +255,7 @@
     function setMuted(m) {
       muted = !!m;
       if (gain) gain.gain.value = muted ? 0 : 1;
+      if (sfxGain) sfxGain.gain.value = muted ? 0 : 1;
       muteBtn.setAttribute("aria-pressed", String(muted));
       muteBtn.textContent = muted ? "Unmute" : "Mute";
     }
@@ -249,7 +267,7 @@
     muteBtn.addEventListener("click", function () { setMuted(!muted); });
 
     var api = { load: load, play: play, pause: pause, stop: stop, setMuted: setMuted, element: el };
-    if (el.dataset.clip) load(el.dataset.clip);
+    if (el.dataset.clip) load(el.dataset.clip).catch(function () { fail("clip"); });
     return api;
   }
 
